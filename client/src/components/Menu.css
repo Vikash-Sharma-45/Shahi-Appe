@@ -1,0 +1,44 @@
+/* ============================================
+   Menu Section Styles
+   ============================================ */
+
+.menu-section {
+  perspective: 800px;
+}
+
+.menu-header {
+  max-width: 600px;
+  margin: 0 auto var(--space-12);
+}
+
+.menu-subtitle {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+/* Grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-8);
+  perspective: 600px;
+}
+
+.menu-card-anim {
+  will-change: transform, opacity;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+@media (min-width: 1200px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

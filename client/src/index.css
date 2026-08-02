@@ -1,0 +1,439 @@
+/* ============================================
+   SHAHI APPE — Design System & Global Styles
+   ============================================ */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  /* Brand Colors */
+  --cream: #FBF1DD;
+  --cream-dark: #F0E2C4;
+  --brown: #4A2A18;
+  --brown-light: #6B4830;
+  --terracotta: #DD8A3C;
+  --terracotta-light: #E9A55E;
+  --olive: #6C7A3C;
+  --olive-light: #8A9E4E;
+  --gold: #B8862F;
+  --gold-light: #D4A84A;
+  --gold-shimmer: #E8C468;
+  --white: #FFFFFF;
+  --black: #1A1009;
+
+  /* Semantic */
+  --bg-primary: var(--cream);
+  --bg-section-alt: #F5E8CE;
+  --text-primary: var(--brown);
+  --text-secondary: var(--brown-light);
+  --accent-primary: var(--terracotta);
+  --accent-secondary: var(--olive);
+
+  /* Typography */
+  --font-display: 'Baloo 2', cursive;
+  --font-script: 'Sacramento', cursive;
+  --font-body: 'Inter', sans-serif;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(74, 42, 24, 0.08);
+  --shadow-md: 0 4px 12px rgba(74, 42, 24, 0.1);
+  --shadow-lg: 0 8px 24px rgba(74, 42, 24, 0.12);
+  --shadow-xl: 0 16px 48px rgba(74, 42, 24, 0.15);
+  --shadow-tilt: 0 20px 40px rgba(74, 42, 24, 0.2);
+  --shadow-glow-gold: 0 0 20px rgba(184, 134, 47, 0.3);
+  --shadow-glow-terracotta: 0 0 20px rgba(221, 138, 60, 0.3);
+
+  /* Borders & Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+
+  /* Layout */
+  --max-width: 1200px;
+  --navbar-height: 72px;
+}
+
+/* ---------- Global Reset ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: var(--text-base);
+  overflow-x: hidden;
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--space-4);
+}
+
+h1 { font-size: var(--text-6xl); }
+h2 { font-size: var(--text-4xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+
+p {
+  margin-bottom: var(--space-4);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--duration-fast);
+}
+
+ul { list-style: none; }
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  background: none;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.section {
+  padding: var(--space-24) 0;
+  position: relative;
+}
+
+.section-alt {
+  background-color: var(--bg-section-alt);
+}
+
+.text-center { text-align: center; }
+
+/* ---------- Decorative Elements ---------- */
+
+/* Dotted Divider with Leaf */
+.dotted-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin: var(--space-8) 0;
+}
+
+.dotted-divider::before,
+.dotted-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 120px;
+  height: 0;
+  border-top: 3px dotted var(--gold);
+  opacity: 0.5;
+}
+
+.dotted-divider .leaf-icon {
+  color: var(--olive);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+/* Ribbon Banner */
+.ribbon-banner {
+  display: inline-block;
+  position: relative;
+  background: var(--terracotta);
+  color: var(--cream);
+  padding: var(--space-2) var(--space-8);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-6);
+}
+
+.ribbon-banner::before,
+.ribbon-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  border-style: solid;
+  height: 100%;
+}
+
+.ribbon-banner::before {
+  left: -12px;
+  border-width: 0 12px 0 0;
+  border-color: transparent var(--terracotta) transparent transparent;
+}
+
+.ribbon-banner::after {
+  right: -12px;
+  border-width: 0 0 0 12px;
+  border-color: transparent transparent transparent var(--terracotta);
+}
+
+/* Ornamental Brackets */
+.ornamental-frame {
+  position: relative;
+  padding: var(--space-10);
+}
+
+.ornamental-frame::before,
+.ornamental-frame::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-color: var(--gold);
+  opacity: 0.5;
+}
+
+.ornamental-frame::before {
+  top: 0;
+  left: 0;
+  border-top: 3px solid;
+  border-left: 3px solid;
+}
+
+.ornamental-frame::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 3px solid;
+  border-right: 3px solid;
+}
+
+/* Section Eyebrow Label */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--terracotta);
+  margin-bottom: var(--space-2);
+}
+
+/* Script Tagline */
+.script-text {
+  font-family: var(--font-script);
+  font-size: var(--text-3xl);
+  color: var(--terracotta);
+  line-height: 1.3;
+}
+
+/* Hindi Tagline */
+.hindi-tagline {
+  font-size: var(--text-lg);
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-base);
+  transition: all var(--duration-normal) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* 3D Press Effect */
+.btn-primary {
+  background: linear-gradient(135deg, var(--terracotta), var(--terracotta-light));
+  color: var(--cream);
+  border: none;
+  box-shadow:
+    0 4px 0 #B06828,
+    0 6px 12px rgba(221, 138, 60, 0.3);
+  transform: translateY(0);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #B06828,
+    0 10px 20px rgba(221, 138, 60, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #B06828,
+    0 2px 4px rgba(221, 138, 60, 0.2);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--brown);
+  border: 2px solid var(--gold);
+  box-shadow: 0 4px 0 rgba(184, 134, 47, 0.3);
+  transform: translateY(0);
+}
+
+.btn-secondary:hover {
+  background: var(--gold);
+  color: var(--cream);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(184, 134, 47, 0.3), var(--shadow-glow-gold);
+}
+
+.btn-secondary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(184, 134, 47, 0.3);
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: var(--cream);
+  border: 2px solid rgba(251, 241, 221, 0.5);
+  box-shadow: none;
+}
+
+.btn-outline-light:hover {
+  background: rgba(251, 241, 221, 0.15);
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+.btn-outline-light:active {
+  transform: translateY(2px);
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--terracotta);
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: var(--terracotta);
+  color: var(--cream);
+}
+
+/* ---------- Prefers Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Responsive Typography ---------- */
+@media (max-width: 768px) {
+  :root {
+    --text-6xl: 2.5rem;
+    --text-5xl: 2rem;
+    --text-4xl: 1.75rem;
+    --text-3xl: 1.5rem;
+  }
+
+  .section {
+    padding: var(--space-16) 0;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --text-6xl: 2rem;
+    --text-5xl: 1.75rem;
+    --text-4xl: 1.5rem;
+  }
+}
+
+/* ---------- Loader ---------- */
+.site-loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, var(--brown) 0%, #2D1A0E 100%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}

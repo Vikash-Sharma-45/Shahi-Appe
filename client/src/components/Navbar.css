@@ -1,0 +1,237 @@
+/* ============================================
+   Navbar Styles
+   ============================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  z-index: 1000;
+  transition: all var(--duration-normal) var(--ease-out);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar-scrolled {
+  background: rgba(251, 241, 221, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(184, 134, 47, 0.2);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* Logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: transform var(--duration-fast);
+}
+
+.nav-logo:hover {
+  transform: scale(1.05);
+}
+
+.nav-logo-icon {
+  font-size: 1.8rem;
+  color: var(--terracotta);
+  line-height: 1;
+}
+
+.navbar-scrolled .nav-logo-icon {
+  color: var(--terracotta);
+}
+
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.nav-logo-shahi {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+  transition: color var(--duration-normal);
+}
+
+.nav-logo-appe {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--gold-shimmer);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color var(--duration-normal);
+}
+
+.navbar-scrolled .nav-logo-shahi {
+  color: var(--brown);
+}
+
+.navbar-scrolled .nav-logo-appe {
+  color: var(--terracotta);
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav-link {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: rgba(251, 241, 221, 0.8);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+  letter-spacing: 0.03em;
+}
+
+.nav-link:hover {
+  color: var(--cream);
+  background: rgba(251, 241, 221, 0.1);
+}
+
+.nav-link.active {
+  color: var(--gold-shimmer);
+}
+
+.navbar-scrolled .nav-link {
+  color: var(--brown-light);
+}
+
+.navbar-scrolled .nav-link:hover {
+  color: var(--brown);
+  background: rgba(74, 42, 24, 0.06);
+}
+
+.navbar-scrolled .nav-link.active {
+  color: var(--terracotta);
+}
+
+/* Active dot indicator */
+.nav-active-dot {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.navbar-scrolled .nav-active-dot {
+  background: var(--terracotta);
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+  display: none;
+  color: var(--cream);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  transition: all var(--duration-fast);
+}
+
+.navbar-scrolled .mobile-menu-btn {
+  color: var(--brown);
+}
+
+.mobile-menu-btn:hover {
+  background: rgba(251, 241, 221, 0.1);
+}
+
+/* Mobile Overlay */
+.nav-overlay {
+  display: none;
+}
+
+/* ---------- Mobile Responsive ---------- */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(251, 241, 221, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: var(--space-6) var(--space-4);
+    gap: var(--space-1);
+    border-bottom: 1px solid rgba(184, 134, 47, 0.2);
+    box-shadow: var(--shadow-lg);
+    z-index: 999;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-link {
+    color: var(--brown);
+    font-size: var(--text-base);
+    padding: var(--space-3) var(--space-4);
+    width: 100%;
+    text-align: left;
+    border-radius: var(--radius-md);
+  }
+
+  .nav-link:hover {
+    background: rgba(74, 42, 24, 0.06);
+    color: var(--brown);
+  }
+
+  .nav-link.active {
+    color: var(--terracotta);
+    background: rgba(221, 138, 60, 0.08);
+  }
+
+  .nav-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 998;
+  }
+
+  /* Force solid on mobile when menu is open */
+  .navbar-open {
+    background: rgba(251, 241, 221, 0.98) !important;
+    backdrop-filter: blur(12px);
+  }
+
+  .navbar-open .nav-logo-shahi { color: var(--brown); }
+  .navbar-open .nav-logo-appe { color: var(--terracotta); }
+  .navbar-open .mobile-menu-btn { color: var(--brown); }
+}

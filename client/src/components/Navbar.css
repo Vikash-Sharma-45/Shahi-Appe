@@ -147,6 +147,30 @@
   background: var(--terracotta);
 }
 
+/* "Our Story" page link — highlighted pill */
+.nav-link-page {
+  background: rgba(221, 138, 60, 0.12);
+  border: 1px solid rgba(221, 138, 60, 0.3);
+  color: var(--terracotta-light) !important;
+  margin-left: var(--space-2);
+}
+
+.nav-link-page:hover {
+  background: var(--terracotta) !important;
+  color: var(--cream) !important;
+  border-color: var(--terracotta) !important;
+}
+
+.navbar-scrolled .nav-link-page {
+  color: var(--terracotta) !important;
+  background: rgba(221, 138, 60, 0.08);
+}
+
+.navbar-scrolled .nav-link-page:hover {
+  background: var(--terracotta) !important;
+  color: var(--cream) !important;
+}
+
 /* Mobile Menu Button */
 .mobile-menu-btn {
   display: none;

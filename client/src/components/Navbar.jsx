@@ -14,7 +14,12 @@ const NAV_LINKS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar() {
+// Page-level links (not scroll-to sections)
+const PAGE_LINKS = [
+  { page: 'about-us', label: 'Our Story' },
+];
+
+export default function Navbar({ currentPage = 'home', onNavigateTo }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [isScrolled, setIsScrolled] = useState(false);
@@ -94,11 +99,31 @@ export default function Navbar() {
           {NAV_LINKS.map(link => (
             <button
               key={link.id}
-              className={`nav-link ${activeSection === link.id ? 'active' : ''}`}
-              onClick={() => scrollTo(link.id)}
+              className={`nav-link ${currentPage === 'home' && activeSection === link.id ? 'active' : ''}`}
+              onClick={() => {
+                if (currentPage !== 'home') {
+                  onNavigateTo?.('home');
+                  // slight delay so the page mounts before scrolling
+                  setTimeout(() => scrollTo(link.id), 150);
+                } else {
+                  scrollTo(link.id);
+                }
+              }}
             >
               {link.label}
-              {activeSection === link.id && <span className="nav-active-dot" />}
+              {currentPage === 'home' && activeSection === link.id && <span className="nav-active-dot" />}
+            </button>
+          ))}
+
+          {/* Page-level links */}
+          {PAGE_LINKS.map(link => (
+            <button
+              key={link.page}
+              className={`nav-link nav-link-page ${currentPage === link.page ? 'active' : ''}`}
+              onClick={() => { onNavigateTo?.(link.page); setIsOpen(false); }}
+            >
+              {link.label}
+              {currentPage === link.page && <span className="nav-active-dot" />}
             </button>
           ))}
         </nav>

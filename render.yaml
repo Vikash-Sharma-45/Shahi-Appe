@@ -1,0 +1,37 @@
+services:
+  # 1. Node.js API Service (Backend)
+  - type: web
+    name: shahi-appe-api
+    env: node
+    plan: free
+    region: singapore # Change this if needed
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: CLIENT_ORIGIN
+        value: https://shahi-appe.onrender.com # Update to actual static site URL when known
+      - key: MONGO_URI
+        sync: false # Set securely in Render dashboard
+
+  # 2. Static Site (Frontend)
+  - type: web
+    name: shahi-appe-client
+    env: static
+    plan: free
+    region: singapore # Change this if needed
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    # Using Vite defaults for fallback
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VITE_API_BASE_URL
+        value: https://shahi-appe-api.onrender.com # Update to actual API URL when known
